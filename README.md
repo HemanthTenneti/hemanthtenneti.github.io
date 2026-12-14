@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Hemanth Tenneti — portfolio (v1)
 
-## Getting Started
+The first version of my personal portfolio: a single scrolling page with an intro loader, an about section, a project grid and contact links. It has since been redesigned; this repo keeps the original.
 
-First, run the development server:
+## Features
+
+- **Intro loader** animated with a GSAP timeline
+- **Smooth scrolling** with Lenis, and scroll-driven reveals with GSAP ScrollTrigger
+- **Project grid** with a modal for each project's links and assets. Projects are defined in one file, `src/lib/projects.js` (AdMiro, Vyapaar India, File Sorter, whtrapp and Customer Churn Prediction)
+- **Resume and portfolio PDFs** served from `public/`
+- **SEO:** metadata, Open Graph, `robots.txt`, `sitemap.xml`, web manifest and `llms.txt`
+- **Switzer** variable font, self-hosted, with a warm dark palette and grain and glow textures
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Framework | Next.js 16 (App Router, Turbopack), React 19, JavaScript |
+| Styling | Tailwind CSS 4 |
+| Animation | GSAP (`@gsap/react`, ScrollTrigger), Lenis |
+
+## Getting started
 
 ```bash
+git clone https://github.com/HemanthTenneti/hemanthtenneti.github.io.git
+cd hemanthtenneti.github.io
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server (Turbopack) |
+| `npm run build` / `npm start` | Production build and server |
+| `npm run lint` | Lint with ESLint |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```
+src/
+  app/
+    page.js             hero, about, projects and contact sections
+    layout.js           font, metadata and Open Graph
+    components/         Loader, NavBar, ProjectsGrid, ProjectAssetModal
+  lib/projects.js       project data
+public/                 images, thumbnails, PDFs, sitemap and manifest
+```
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To change the projects, edit `src/lib/projects.js`.
